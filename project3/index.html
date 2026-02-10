@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <title>Te iubesc ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <audio id="love-audio" src="audio/love.mp3"></audio>
+
+  <div id="app">
+    <h1 class="main-title">Stiu ca inca esti suparata,dar hai sa ne jucam putin.❤️</h1>
+
+    <div id="main-menu" class="card">
+      <h2>Alege un joculet</h2>
+      <button onclick="openMode('classic')">1. Raspunde repede</button>
+      <button onclick="openMode('quiz')">2. Quiz romantic</button>
+      <button onclick="openMode('find-heart')">3. Găsește inima</button>
+      <button onclick="openMode('say-love')">4. Spune „te iubesc”</button>
+      <button onclick="openMode('puzzle')">5. Puzzle cu noi</button>
+      <button onclick="openMode('final')">6. Surpriza finală</button>
+    </div>
+
+    <!-- MOD CLASIC -->
+    <div id="mode-classic" class="mode card hidden">
+      <h2>Vrei să fii Valentinul meu?</h2>
+      <div class="buttons">
+        <button class="yes-button" onclick="handleYesClassic()">Da ❤️</button>
+        <button class="no-button" onmouseover="runAway(this)" onclick="handleNoClassic()">Nu 😢</button>
+      </div>
+      <button class="back-btn" onclick="backToMenu()">Înapoi la meniu</button>
+    </div>
+
+    
+    <!-- MOD QUIZ -->
+    <div id="mode-quiz" class="mode card hidden">
+      <h2>Quiz despre noi 💌</h2>
+      <div id="quiz-container"></div>
+      <button id="quiz-next-btn" onclick="nextQuizQuestion()">Următoarea întrebare</button>
+      <button class="back-btn" onclick="backToMenu()">Înapoi la meniu</button>
+    </div>
+
+    <!-- MOD GĂSEȘTE INIMA -->
+    <div id="mode-find-heart" class="mode card hidden">
+      <h2>Prinde inima! 💖</h2>
+      <p>Atinge inima de câte ori poți!</p>
+      <div id="find-heart-area">
+        <div id="moving-heart" onclick="catchHeart()">💖</div>
+      </div>
+      <p>Scor: <span id="heart-score">0</span></p>
+      <div id="heart-surprise" class="hidden">
+      <img src="img/noi2.jpg" class="surprise-photo">
+      <p class="surprise-text">Aș pleca oriunde pe glob în orice secundă, atâta timp cât suntem împreună ❤️</p>
+    </div>
+
+      <button class="back-btn" onclick="backToMenu()">Înapoi la meniu</button>
+    </div>
+
+    <!-- MOD SPUNE „TE IUBESC” -->
+    <div id="mode-say-love" class="mode card hidden">
+      <h2>Spune „te iubesc” 💬</h2>
+      <p>Scrie „te iubesc” în căsuța de mai jos.</p>
+      <input type="text" id="love-input" placeholder="scrie aici...">
+      <button onclick="checkLovePhrase()">Trimite</button>
+      <p id="love-message"></p>
+      <button class="back-btn" onclick="backToMenu()">Înapoi la meniu</button>
+    </div>
+
+    <!-- MOD PUZZLE -->
+    <div id="mode-puzzle" class="mode card hidden">
+      <h2>Puzzle cu noi 🧩</h2>
+      <p>Apasă pe piese ca să le schimbi între ele.</p>
+      <div id="puzzle-grid"></div>
+      <p id="puzzle-status"></p>
+      <button onclick="shufflePuzzle()">Amestecă din nou</button>
+      <button class="back-btn" onclick="backToMenu()">Înapoi la meniu</button>
+    </div>
+ 
+<!-- MOD FINAL DUPĂ DA -->
+<div id="final-apology" class="mode card hidden">
+  <h2>Mesaj pentru tine ❤️</h2>
+
+  <img src="img/scuze.jpg" class="final-photo">
+
+  <p class="final-text">
+    Iubita mea, îmi pare rău când te mai supăr.  
+    Nu o fac niciodată intenționat.  
+    Te iubesc enorm. ❤️
+  </p>
+
+  <button onclick="playLoveMusic()">Pornește muzica</button>
+  <button class="back-btn" onclick="backToMenu()">Înapoi la meniu</button>
+</div>
+
+
+    <!-- MOD FINAL -->
+    <div id="mode-final" class="mode card hidden">
+      <h2>Mesaj pentru tine ❤️</h2>
+      <img src="img/voi.jpg" alt="Noi doi" class="final-photo">
+      <p class="final-text">
+        Ești cea mai importantă persoană pentru mine.  
+        Te iubesc mai mult decât pot spune în cuvinte. ❤️
+      </p>
+      <button onclick="playLoveMusic()">Pornește muzica</button>
+      <button class="back-btn" onclick="backToMenu()">Înapoi la meniu</button>
+    </div>
+  </div>
+
+  <canvas id="hearts-canvas"></canvas>
+
+  <script src="script.js"></script>
+</body>
+</html>
